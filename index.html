@@ -3,23 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Dineshkumar Manoharan — Marketing Operations & Marketing Automation professional. Adobe Certified Expert, Marketo Engage." />
+  <meta name="description" content="Dineshkumar Manoharan — Marketing Operations & Marketing Automation. Adobe Certified Expert, Marketo Engage. 8+ years across Marketo, Eloqua, Salesforce." />
   <title>Dineshkumar Manoharan — Marketing Operations</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <!-- Font Awesome via kit for reliability -->
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.5.0/css/all.css" crossorigin="anonymous" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg:        #ffffff;
-      --surface:   #f8f8f8;
-      --border:    #e4e4e4;
-      --text:      #111111;
-      --muted:     #555555;
-      --accent:    #111111;
-      --tag-bg:    #f0f0f0;
-      --tag-text:  #333333;
+      --bg:       #ffffff;
+      --surface:  #F4F3F3;
+      --surface2: #e8e7e7;
+      --border:   #e2e2e2;
+      --text:     #191919;
+      --muted:    rgba(25,25,25,0.52);
+      --muted2:   rgba(25,25,25,0.32);
     }
 
     html { scroll-behavior: smooth; }
@@ -31,204 +31,359 @@
       font-size: 15px;
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
-    /* ── NAV ── */
+    /* ─── NAV ─── */
     nav {
-      position: sticky;
-      top: 0;
+      position: fixed;
+      top: 0; left: 0; right: 0;
       z-index: 100;
-      background: var(--bg);
-      border-bottom: 1px solid var(--border);
-      padding: 0 2rem;
+      padding: 16px 56px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 52px;
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(226,226,226,0.7);
     }
-    nav .logo {
+    .nav-logo {
       font-weight: 700;
       font-size: 0.95rem;
       letter-spacing: 0.02em;
       color: var(--text);
       text-decoration: none;
     }
-    nav .nav-links {
+    .nav-links {
       display: flex;
-      gap: 2rem;
+      gap: 2.25rem;
       list-style: none;
     }
-    nav .nav-links a {
+    .nav-links a {
       text-decoration: none;
       color: var(--muted);
       font-size: 0.85rem;
       font-weight: 500;
       transition: color 0.2s;
     }
-    nav .nav-links a:hover { color: var(--text); }
-
-    /* ── LAYOUT ── */
-    .container {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-
-    /* ── HERO ── */
-    .hero {
-      padding: 72px 0 56px;
-      border-bottom: 1px solid var(--border);
-    }
-    .hero-label {
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-    .hero h1 {
-      font-size: clamp(2rem, 5vw, 2.8rem);
-      font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      margin-bottom: 16px;
-    }
-    .hero p {
-      font-size: 1.05rem;
-      color: var(--muted);
-      max-width: 580px;
-      margin-bottom: 32px;
-    }
-    .hero-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .btn {
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 10px 20px;
-      border-radius: 6px;
-      font-size: 0.875rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: all 0.2s;
-      cursor: pointer;
-      border: none;
-    }
-    .btn-primary {
+      padding: 9px 20px;
       background: var(--text);
       color: #fff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.2s;
+      white-space: nowrap;
     }
-    .btn-primary:hover { background: #333; }
+    .nav-cta:hover { background: #333; }
+    @media (max-width: 768px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #fff;
+      position: relative;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 90% 55% at 50% 0%, rgba(238,238,238,0.65) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: clamp(96px, 14vh, 136px) 24px clamp(40px, 5vh, 64px);
+      width: 100%;
+    }
+    .hero-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted2);
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.8rem, 7.5vw, 6rem);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 24px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--muted);
+    }
+    .hero-sub {
+      max-width: 460px;
+      font-size: clamp(0.88rem, 1.8vw, 1rem);
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 36px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 24px;
+      background: var(--text);
+      color: #fff;
+      font-size: 0.875rem;
+      font-weight: 600;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .btn-primary:hover { background: #2e2e2e; }
     .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 24px;
       background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
+      font-size: 0.875rem;
+      font-weight: 600;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.2s;
+      white-space: nowrap;
     }
-    .btn-secondary:hover { background: var(--border); }
+    .btn-secondary:hover { background: var(--surface2); }
 
-    /* ── CONTACT STRIP ── */
+    /* ─── HERO PANEL ─── */
+    .hero-panel {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      margin-top: 56px;
+    }
+    .hero-panel-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 40px 48px 0;
+    }
+    .panel-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-bottom: 28px;
+      align-items: start;
+    }
+    .panel-micro {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted2);
+      margin-bottom: 10px;
+    }
+    .panel-heading {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.35rem, 2.8vw, 1.9rem);
+      font-weight: 400;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .panel-body {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.75;
+      padding-top: 28px;
+    }
+    .panel-divider {
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 12px;
+    }
+    .panel-rows {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding-bottom: 40px;
+    }
+    .panel-row-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface2);
+      padding: 13px 16px;
+      border-radius: 7px;
+      transition: background 0.2s;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .panel-row-item:hover { background: #d8d8d8; }
+    .panel-row-item:hover .panel-arrow { transform: translateX(3px); opacity: 1; }
+    .panel-row-left { display: flex; align-items: center; font-size: 0.82rem; }
+    .panel-row-num { color: var(--muted2); font-size: 0.75rem; }
+    .panel-row-slash { color: var(--muted2); margin: 0 5px; font-size: 0.75rem; }
+    .panel-row-label { font-weight: 600; }
+    .panel-arrow {
+      font-size: 0.8rem;
+      opacity: 0.4;
+      transition: all 0.2s;
+    }
+    @media (max-width: 680px) {
+      .panel-grid { grid-template-columns: 1fr; gap: 14px; }
+      .panel-body { padding-top: 0; }
+      .panel-rows { grid-template-columns: 1fr; padding-bottom: 28px; }
+      .hero-panel-inner { padding: 28px 22px 0; }
+    }
+
+    /* ─── CONTACT STRIP ─── */
     .contact-strip {
+      background: #fff;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 48px;
       display: flex;
       flex-wrap: wrap;
-      gap: 20px;
-      padding: 20px 0;
-      border-bottom: 1px solid var(--border);
+      gap: 24px;
+      align-items: center;
     }
     .contact-strip a {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       text-decoration: none;
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 500;
       transition: color 0.2s;
     }
     .contact-strip a:hover { color: var(--text); }
-    .contact-strip i { font-size: 0.9rem; }
-
-    /* ── SECTIONS ── */
-    section { padding: 48px 0; border-bottom: 1px solid var(--border); }
-    section:last-of-type { border-bottom: none; }
-
-    .section-label {
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 28px;
+    @media (max-width: 768px) {
+      .contact-strip { padding: 14px 20px; gap: 14px; }
     }
 
-    /* ── COMPETENCIES ── */
-    .tags {
+    /* ─── MAIN CONTENT ─── */
+    .main { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+    /* ─── SECTION ─── */
+    .section {
+      padding: 68px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .section:last-of-type { border-bottom: none; }
+    .section-header {
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+      align-items: baseline;
+      gap: 18px;
+      margin-bottom: 44px;
     }
+    .section-micro {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted2);
+      white-space: nowrap;
+      padding-top: 6px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.7rem, 3.5vw, 2.6rem);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    /* ─── COMPETENCIES ─── */
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
     .tag {
-      background: var(--tag-bg);
-      color: var(--tag-text);
-      padding: 5px 12px;
-      border-radius: 4px;
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 6px;
       font-size: 0.8rem;
       font-weight: 500;
+      border: 1px solid var(--border);
+      transition: background 0.15s;
     }
+    .tag:hover { background: var(--surface2); }
 
-    /* ── EXPERIENCE ── */
-    .exp-block { margin-bottom: 36px; }
-    .exp-block:last-child { margin-bottom: 0; }
-
+    /* ─── EXPERIENCE ─── */
+    .exp-block {
+      margin-bottom: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--border);
+    }
+    .exp-block:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
     .exp-header {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       flex-wrap: wrap;
-      gap: 4px;
-      margin-bottom: 2px;
+      gap: 10px;
+      margin-bottom: 4px;
     }
-    .exp-company {
-      font-weight: 700;
-      font-size: 1rem;
-    }
+    .exp-company { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; }
     .exp-dates {
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       color: var(--muted);
       font-weight: 500;
+      background: var(--surface);
+      padding: 3px 10px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
       white-space: nowrap;
     }
-    .exp-title {
-      font-size: 0.875rem;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-
-    /* Client sub-heading */
+    .exp-role { font-size: 0.85rem; color: var(--muted); margin-bottom: 18px; }
     .client-label {
-      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.66rem;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--text);
-      margin: 16px 0 8px;
-      padding-left: 0;
+      color: var(--muted2);
+      margin: 22px 0 10px;
     }
-
-    .exp-bullets {
-      list-style: none;
-      padding: 0;
+    .client-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
     }
+    .exp-bullets { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 7px; }
     .exp-bullets li {
       position: relative;
-      padding-left: 16px;
+      padding-left: 18px;
       font-size: 0.875rem;
       color: var(--muted);
-      margin-bottom: 6px;
-      line-height: 1.6;
+      line-height: 1.65;
     }
     .exp-bullets li::before {
       content: '•';
@@ -239,106 +394,221 @@
     }
     .exp-bullets li strong { color: var(--text); font-weight: 600; }
 
-    /* ── EDUCATION ── */
-    .edu-block { margin-bottom: 20px; }
-    .edu-block:last-child { margin-bottom: 0; }
-    .edu-school { font-weight: 700; font-size: 0.95rem; }
-    .edu-degree { font-size: 0.875rem; color: var(--muted); }
-    .edu-dates  { font-size: 0.8rem;  color: var(--muted); margin-top: 2px; }
+    /* ─── EDUCATION ─── */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .edu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 26px;
+    }
+    .edu-school { font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; }
+    .edu-degree { font-size: 0.85rem; color: var(--muted); margin-bottom: 8px; }
+    .edu-dates { font-size: 0.77rem; color: var(--muted2); font-weight: 500; }
+    @media (max-width: 580px) { .edu-grid { grid-template-columns: 1fr; } }
 
-    /* ── CERTIFICATIONS ── */
-    .cert-block {
+    /* ─── CERTIFICATIONS ─── */
+    .cert-card {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 14px 16px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
+      gap: 16px;
       background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 26px;
     }
-    .cert-icon { font-size: 1.2rem; color: var(--text); }
-    .cert-name { font-weight: 600; font-size: 0.9rem; }
+    .cert-icon {
+      width: 42px; height: 42px;
+      background: var(--text);
+      color: #fff;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .cert-name { font-weight: 600; font-size: 0.9rem; margin-bottom: 3px; }
     .cert-issuer { font-size: 0.8rem; color: var(--muted); }
 
-    /* ── SKILLS TABLE ── */
+    /* ─── SKILLS ─── */
     .skills-grid {
-      display: grid;
-      gap: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
     }
     .skill-row {
       display: grid;
-      grid-template-columns: 200px 1fr;
-      gap: 12px;
-      align-items: start;
+      grid-template-columns: 210px 1fr;
       font-size: 0.875rem;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
     }
+    .skill-row:last-child { border-bottom: none; }
+    .skill-row:hover { background: var(--surface); }
     .skill-category {
       font-weight: 600;
-      color: var(--text);
-      padding-top: 1px;
+      padding: 15px 22px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      align-items: center;
     }
-    .skill-values { color: var(--muted); }
-
-    /* ── FOOTER ── */
-    footer {
-      text-align: center;
-      padding: 32px 0;
-      font-size: 0.8rem;
+    .skill-values {
       color: var(--muted);
-      border-top: 1px solid var(--border);
+      padding: 15px 22px;
+      display: flex;
+      align-items: center;
+    }
+    @media (max-width: 580px) {
+      .skill-row { grid-template-columns: 1fr; }
+      .skill-category { border-right: none; border-bottom: 1px solid var(--border); padding: 12px 16px; }
+      .skill-values { padding: 10px 16px 14px; }
     }
 
-    /* ── RESPONSIVE ── */
-    @media (max-width: 600px) {
-      nav .nav-links { display: none; }
-      .skill-row { grid-template-columns: 1fr; gap: 2px; }
-      .skill-category { color: var(--text); }
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--text);
+      color: rgba(255,255,255,0.45);
+      padding: 28px 24px;
+      font-size: 0.8rem;
     }
+    .footer-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-links { display: flex; gap: 18px; }
+    .footer-links a {
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: #fff; }
   </style>
 </head>
 <body>
 
 <!-- NAV -->
 <nav>
-  <a class="logo" href="#">DM</a>
+  <a class="nav-logo" href="#">DM</a>
   <ul class="nav-links">
     <li><a href="#experience">Experience</a></li>
     <li><a href="#education">Education</a></li>
     <li><a href="#skills">Skills</a></li>
+    <li><a href="#certifications">Certifications</a></li>
   </ul>
+  <a class="nav-cta" href="mailto:zwodden@gmail.com">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+    Get in Touch
+  </a>
 </nav>
 
-<div class="container">
-
-  <!-- HERO -->
-  <div class="hero">
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
     <p class="hero-label">Marketing Operations · MarTech · Bengaluru</p>
-    <h1>Dineshkumar<br>Manoharan</h1>
-    <p>Marketing Automation professional with 8+ years of experience across Marketo Engage, Oracle Eloqua, and Salesforce CRM. Adobe Certified Expert. Delivering scalable campaign operations, lifecycle marketing programmes, and full-stack MarTech governance for global B2B clients.</p>
+    <h1>Making <em>marketing</em><br>operations scale.</h1>
+    <p class="hero-sub">8+ years delivering campaign automation, lifecycle marketing programmes, and full-stack MarTech governance for global B2B clients across Marketo, Eloqua, and Salesforce.</p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="dineshkumar_resume.pdf" download>
-        <i class="fa-solid fa-download"></i> Download Resume
+      <!-- Download Resume -->
+      <a class="btn-primary" href="dineshkumar_resume.pdf" download>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download Resume
       </a>
-      <a class="btn btn-secondary" href="mailto:zwodden@gmail.com">
-        <i class="fa-solid fa-envelope"></i> Get in Touch
+      <!-- LinkedIn -->
+      <a class="btn-secondary" href="https://linkedin.com/in/zwodden" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
       </a>
-      <a class="btn btn-secondary" href="https://linkedin.com/in/zwodden" target="_blank" rel="noopener">
-        <i class="fa-brands fa-linkedin"></i> LinkedIn
+      <!-- Contact -->
+      <a class="btn-secondary" href="mailto:zwodden@gmail.com">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+        Contact
       </a>
     </div>
   </div>
 
-  <!-- CONTACT STRIP -->
-  <div class="contact-strip">
-    <a href="tel:+919597009432"><i class="fa-solid fa-phone"></i> +91 95970 09432</a>
-    <a href="mailto:zwodden@gmail.com"><i class="fa-solid fa-envelope"></i> zwodden@gmail.com</a>
-    <a href="https://linkedin.com/in/zwodden" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i> linkedin.com/in/zwodden</a>
-    <a href="https://zwodden.github.io" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i> zwodden.github.io</a>
+  <!-- BOTTOM PANEL — full-width grey band below hero -->
+  <div class="hero-panel">
+    <div class="hero-panel-inner">
+      <div class="panel-grid">
+        <div>
+          <p class="panel-micro">What do I do?</p>
+          <h2 class="panel-heading">Campaigns that<br>drive pipeline.</h2>
+        </div>
+        <div class="panel-body">
+          Marketing automation architect with a developer background — building scalable email programmes, nurture journeys, and lead lifecycle systems for enterprise B2B organisations.
+        </div>
+      </div>
+      <div class="panel-divider"></div>
+      <div class="panel-rows">
+        <a class="panel-row-item" href="#experience">
+          <div class="panel-row-left">
+            <span class="panel-row-num">01</span>
+            <span class="panel-row-slash">/</span>
+            <span class="panel-row-label">Campaign Ops</span>
+          </div>
+          <span class="panel-arrow">&#8594;</span>
+        </a>
+        <a class="panel-row-item" href="#experience">
+          <div class="panel-row-left">
+            <span class="panel-row-num">02</span>
+            <span class="panel-row-slash">/</span>
+            <span class="panel-row-label">MarTech Stack</span>
+          </div>
+          <span class="panel-arrow">&#8594;</span>
+        </a>
+        <a class="panel-row-item" href="#experience">
+          <div class="panel-row-left">
+            <span class="panel-row-num">03</span>
+            <span class="panel-row-slash">/</span>
+            <span class="panel-row-label">Lifecycle &amp; RevOps</span>
+          </div>
+          <span class="panel-arrow">&#8594;</span>
+        </a>
+      </div>
+    </div>
   </div>
+</div><!-- /hero -->
+
+<!-- CONTACT STRIP — seamless continuation of panel surface -->
+<div class="contact-strip">
+  <a href="tel:+919597009432">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.13 6.13l1.12-1.12a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    +91 95970 09432
+  </a>
+  <a href="mailto:zwodden@gmail.com">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+    zwodden@gmail.com
+  </a>
+  <a href="https://linkedin.com/in/zwodden" target="_blank" rel="noopener">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+    linkedin.com/in/zwodden
+  </a>
+  <a href="https://zwodden.github.io" target="_blank" rel="noopener">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+    zwodden.github.io
+  </a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
 
   <!-- COMPETENCIES -->
-  <section id="competencies">
-    <p class="section-label">Core Competencies</p>
+  <div class="section" id="competencies">
+    <div class="section-header">
+      <span class="section-micro">Core skills</span>
+      <h2 class="section-title">Competencies</h2>
+    </div>
     <div class="tags">
       <span class="tag">Marketing Automation (Marketo, Eloqua)</span>
       <span class="tag">Salesforce CRM &amp; Lead Management</span>
@@ -353,11 +623,14 @@
       <span class="tag">Agile Marketing &amp; Sprint Delivery</span>
       <span class="tag">Campaign Reporting &amp; Optimisation</span>
     </div>
-  </section>
+  </div>
 
   <!-- EXPERIENCE -->
-  <section id="experience">
-    <p class="section-label">Experience</p>
+  <div class="section" id="experience">
+    <div class="section-header">
+      <span class="section-micro">Work history</span>
+      <h2 class="section-title">Experience</h2>
+    </div>
 
     <!-- Genpact -->
     <div class="exp-block">
@@ -365,16 +638,14 @@
         <span class="exp-company">Genpact India Private Limited</span>
         <span class="exp-dates">Feb 2025 — Present</span>
       </div>
-      <div class="exp-title">Assistant Manager — Marketing Operations · Bengaluru, KA</div>
-
-      <p class="client-label">GE Vernova</p>
+      <div class="exp-role">Assistant Manager — Marketing Operations · Bengaluru, KA</div>
+      <div class="client-label">GE Vernova</div>
       <ul class="exp-bullets">
         <li>Served as <strong>campaign governance lead</strong> across Marketo email programmes, owning QA frameworks, deployment scheduling, and pre-send audit checklists to ensure zero-defect execution.</li>
         <li>Advised on <strong>Marketo programme architecture</strong> for webinar campaigns, establishing a standardised template and workflow that reduced setup time for recurring event series.</li>
         <li>Managed end-to-end <strong>paid webinar operations via Cvent</strong> — registration configuration, Marketo programme integration, attendee communications, and post-event follow-up automation.</li>
       </ul>
-
-      <p class="client-label">GE HealthCare</p>
+      <div class="client-label">GE HealthCare</div>
       <ul class="exp-bullets">
         <li>Owned full-cycle <strong>Marketo campaign operations</strong> — email programme creation, list development, audience segmentation, campaign setup, scheduling, and deployment for multi-region B2B programmes.</li>
         <li>Developed and maintained <strong>Marketo landing pages and forms</strong>, including trigger-based smart campaigns and progressive profiling flows to improve lead capture quality.</li>
@@ -384,8 +655,7 @@
         <li>Coordinated campaign delivery and stakeholder approvals through <strong>Adobe Workfront</strong>; leveraged <strong>Optimizely (Welcome)</strong> for content operations and <strong>Alchemer</strong> for survey-driven audience segmentation.</li>
         <li>Managed <strong>event lead capture</strong> at field marketing events using <strong>Captello</strong>, integrating collected data into Marketo for immediate nurture enrolment.</li>
       </ul>
-
-      <p class="client-label">3M</p>
+      <div class="client-label">3M</div>
       <ul class="exp-bullets">
         <li>Led <strong>MarTech transformation discovery</strong> engagements — facilitating Blueprinting calls, COPIS sessions, and AS-IS/TO-BE state mapping to identify process gaps and automation opportunities across the <strong>Oracle Eloqua</strong> ecosystem.</li>
         <li>Authored <strong>standard operating procedures (SOPs)</strong> and governance documentation, enabling consistent campaign execution standards across multi-regional marketing teams.</li>
@@ -399,7 +669,7 @@
         <span class="exp-company">Stripe India Private Limited</span>
         <span class="exp-dates">Nov 2023 — Feb 2025</span>
       </div>
-      <div class="exp-title">Marketing Operations · Bengaluru, KA</div>
+      <div class="exp-role">Marketing Operations · Bengaluru, KA</div>
       <ul class="exp-bullets">
         <li>Owned <strong>Marketo Engage</strong> instance operations: smart campaign architecture, programme governance, database segmentation, and <strong>Salesforce CRM</strong> sync management.</li>
         <li>Designed and launched multi-touch <strong>nurture programmes</strong> supporting global demand generation, mapping content to buyer-stage lifecycle milestones to improve MQL conversion.</li>
@@ -416,7 +686,7 @@
         <span class="exp-company">Verticurl Marketing Private Limited</span>
         <span class="exp-dates">Jan 2021 — Nov 2023</span>
       </div>
-      <div class="exp-title">Marketing Automation Specialist · Coimbatore, TN</div>
+      <div class="exp-role">Marketing Automation Specialist · Coimbatore, TN</div>
       <ul class="exp-bullets">
         <li>Delivered <strong>marketing automation consulting</strong> for Fortune 500 enterprise clients across <strong>Marketo and Eloqua</strong>: campaign architecture, audience segmentation, QA governance, and deployment.</li>
         <li>Executed high-volume <strong>multi-channel campaign programmes</strong> — email, event, webinar, and integrated digital — against strict governance standards and deployment readiness checklists.</li>
@@ -432,7 +702,7 @@
         <span class="exp-company">Amazon</span>
         <span class="exp-dates">May 2020 — Jan 2021</span>
       </div>
-      <div class="exp-title">Customer Service Associate · Coimbatore, TN</div>
+      <div class="exp-role">Customer Service Associate · Coimbatore, TN</div>
       <ul class="exp-bullets">
         <li>Managed high-volume customer interactions across voice and written channels, resolving complex queries with a structured problem-solving approach.</li>
         <li>Tracked <strong>performance metrics</strong> (CSAT, handle time, resolution rate) to identify patterns and drive continuous improvement in service quality.</li>
@@ -446,44 +716,56 @@
         <span class="exp-company">Orion Innovation</span>
         <span class="exp-dates">Sep 2018 — May 2020</span>
       </div>
-      <div class="exp-title">Junior Associate — Technology · Coimbatore, TN</div>
+      <div class="exp-role">Junior Associate — Technology · Coimbatore, TN</div>
       <ul class="exp-bullets">
         <li>Developed web and Android applications using Java, J2EE, Spring, and REST/SOAP; authored front-end components in <strong>HTML/CSS</strong> — technical foundation directly applied to email template and landing page development in subsequent MarTech roles.</li>
       </ul>
     </div>
-
-  </section>
+  </div>
 
   <!-- EDUCATION -->
-  <section id="education">
-    <p class="section-label">Education</p>
-    <div class="edu-block">
-      <div class="edu-school">SVKM's Narsee Monjee Institute of Management Studies (NMIMS)</div>
-      <div class="edu-degree">Master of Business Administration — MBA, Marketing</div>
-      <div class="edu-dates">July 2024 — May 2026 · Bengaluru, KA</div>
+  <div class="section" id="education">
+    <div class="section-header">
+      <span class="section-micro">Academic</span>
+      <h2 class="section-title">Education</h2>
     </div>
-    <div class="edu-block">
-      <div class="edu-school">Dr. N.G.P. Institute of Technology</div>
-      <div class="edu-degree">Bachelor of Engineering in Computer Science</div>
-      <div class="edu-dates">August 2014 — May 2018 · Coimbatore, TN</div>
-    </div>
-  </section>
-
-  <!-- CERTIFICATIONS -->
-  <section id="certifications">
-    <p class="section-label">Certifications</p>
-    <div class="cert-block">
-      <div class="cert-icon"><i class="fa-solid fa-certificate"></i></div>
-      <div>
-        <div class="cert-name">Adobe Certified Expert — Marketo Engage Business Practitioner</div>
-        <div class="cert-issuer">Adobe</div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-school">SVKM's NMIMS</div>
+        <div class="edu-degree">MBA — Marketing</div>
+        <div class="edu-dates">July 2024 — May 2026 · Bengaluru, KA</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-school">Dr. N.G.P. Institute of Technology</div>
+        <div class="edu-degree">B.E. in Computer Science</div>
+        <div class="edu-dates">August 2014 — May 2018 · Coimbatore, TN</div>
       </div>
     </div>
-  </section>
+  </div>
+
+  <!-- CERTIFICATIONS -->
+  <div class="section" id="certifications">
+    <div class="section-header">
+      <span class="section-micro">Credentials</span>
+      <h2 class="section-title">Certifications</h2>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+      </div>
+      <div>
+        <div class="cert-name">Adobe Certified Expert — Marketo Engage Business Practitioner</div>
+        <div class="cert-issuer">Adobe · Active</div>
+      </div>
+    </div>
+  </div>
 
   <!-- SKILLS -->
-  <section id="skills">
-    <p class="section-label">Technical Skills</p>
+  <div class="section" id="skills">
+    <div class="section-header">
+      <span class="section-micro">Tools &amp; platforms</span>
+      <h2 class="section-title">Technical Skills</h2>
+    </div>
     <div class="skills-grid">
       <div class="skill-row">
         <span class="skill-category">Marketing Automation</span>
@@ -514,15 +796,26 @@
         <span class="skill-values">CAN-SPAM, GDPR, CASL</span>
       </div>
     </div>
-  </section>
+  </div>
 
-</div>
+</div><!-- /main -->
 
 <!-- FOOTER -->
 <footer>
-  <p>© 2026 Dineshkumar Manoharan &nbsp;·&nbsp;
-    <a href="mailto:zwodden@gmail.com" style="color:inherit;">zwodden@gmail.com</a>
-  </p>
+  <div class="footer-inner">
+    <span>© 2026 Dineshkumar Manoharan</span>
+    <div class="footer-links">
+      <a href="mailto:zwodden@gmail.com" title="Email">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+      </a>
+      <a href="https://linkedin.com/in/zwodden" target="_blank" rel="noopener" title="LinkedIn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      </a>
+      <a href="dineshkumar_resume.pdf" download title="Download Resume">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      </a>
+    </div>
+  </div>
 </footer>
 
 </body>
