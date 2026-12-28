@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Dineshkumar Manoharan — Marketing Operations & Marketing Automation. Adobe Certified Expert, Marketo Engage. 8+ years across Marketo, Eloqua, Salesforce." />
-  <title>Dineshkumar Manoharan — Marketing Operations</title>
+  <meta name="description" content="Dineshkumar Manoharan — Adobe Certified Master (Marketo Engage Architect) and Adobe Certified Expert. Marketing Operations &amp; MarTech Architect with 8+ years across Marketo Engage, Oracle Eloqua, and Salesforce CRM." />
+  <title>Dineshkumar Manoharan — Adobe Marketo Engage Architect Master</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <!-- Font Awesome via kit for reliability -->
@@ -87,6 +87,9 @@
       nav { padding: 14px 20px; }
       .nav-links { display: none; }
     }
+    @media (max-width: 380px) {
+      .hero-label { letter-spacing: 0.08em; font-size: 0.62rem; }
+    }
 
     /* ─── HERO ─── */
     .hero {
@@ -116,26 +119,28 @@
     .hero-label {
       font-size: 0.68rem;
       font-weight: 600;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--muted2);
       margin-bottom: 20px;
+      max-width: 720px;
     }
     .hero h1 {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(2.8rem, 7.5vw, 6rem);
+      font-size: clamp(2.35rem, 6.2vw, 4.6rem);
       font-weight: 400;
-      line-height: 1.08;
+      line-height: 1.1;
       letter-spacing: -0.02em;
       color: var(--text);
       margin-bottom: 24px;
+      max-width: 860px;
     }
     .hero h1 em {
       font-style: italic;
       color: var(--muted);
     }
     .hero-sub {
-      max-width: 460px;
+      max-width: 640px;
       font-size: clamp(0.88rem, 1.8vw, 1rem);
       color: var(--muted);
       line-height: 1.75;
@@ -183,6 +188,7 @@
     .toptal-section {
       padding: 68px 0;
       border-bottom: 1px solid var(--border);
+      scroll-margin-top: 84px;
     }
     .toptal-inner {
       display: flex;
@@ -203,9 +209,8 @@
       font-size: 0.88rem;
       color: var(--muted);
       line-height: 1.75;
-      max-width: 400px;
+      max-width: 460px;
     }
-    /* Pair of badges side by side */
     .badge-pair {
       display: flex;
       align-items: center;
@@ -214,10 +219,54 @@
       flex-wrap: wrap;
       justify-content: center;
     }
+    .proof-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 36px;
+    }
+    .proof-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+    }
+    .proof-kicker {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted2);
+      margin-bottom: 8px;
+    }
+    .proof-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .proof-copy {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+    .proof-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .proof-link:hover { text-decoration: underline; }
 
     @media (max-width: 900px) {
       .toptal-inner { flex-direction: column; align-items: flex-start; }
       .badge-pair { align-self: center; }
+    }
+    @media (max-width: 680px) {
+      .proof-grid { grid-template-columns: 1fr; }
     }
 
     /* ─── CONTACT STRIP ─── */
@@ -253,6 +302,7 @@
     .section {
       padding: 68px 0;
       border-bottom: 1px solid var(--border);
+      scroll-margin-top: 84px;
     }
     .section:last-of-type { border-bottom: none; }
     .section-header {
@@ -427,6 +477,19 @@
       transition: background 0.2s;
     }
     .adobe-verify-btn:hover { background: #c50d00; }
+    .adobe-cert-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    @media (max-width: 580px) {
+      .adobe-cert-card {
+        padding: 22px 20px;
+        gap: 18px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
 
     /* ─── SKILLS ─── */
     .skills-grid {
@@ -436,7 +499,7 @@
     }
     .skill-row {
       display: grid;
-      grid-template-columns: 210px 1fr;
+      grid-template-columns: 250px 1fr;
       font-size: 0.875rem;
       border-bottom: 1px solid var(--border);
       transition: background 0.15s;
@@ -455,8 +518,14 @@
       padding: 15px 22px;
       display: flex;
       align-items: center;
+      line-height: 1.6;
     }
-    @media (max-width: 580px) {
+    .skills-note {
+      margin-top: 14px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    @media (max-width: 720px) {
       .skill-row { grid-template-columns: 1fr; }
       .skill-category { border-right: none; border-bottom: 1px solid var(--border); padding: 12px 16px; }
       .skill-values { padding: 10px 16px 14px; }
@@ -478,7 +547,7 @@
       flex-wrap: wrap;
       gap: 12px;
     }
-    .footer-links { display: flex; gap: 18px; }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
     .footer-links a {
       color: rgba(255,255,255,0.5);
       text-decoration: none;
@@ -494,7 +563,7 @@
 <nav>
   <a class="nav-logo" href="#">DM</a>
   <ul class="nav-links">
-    <li><a href="#toptal">Toptal</a></li>
+    <li><a href="#toptal">Expertise</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#education">Education</a></li>
     <li><a href="#skills">Skills</a></li>
@@ -509,31 +578,27 @@
 <!-- HERO -->
 <div class="hero">
   <div class="hero-content">
-    <p class="hero-label">Marketing Operations · MarTech · Bengaluru</p>
-    <h1>Making <em>marketing</em><br>operations scale.</h1>
-    <p class="hero-sub">8+ years delivering campaign automation, lifecycle marketing programmes, and full-stack MarTech governance for global B2B clients across Marketo, Eloqua, and Salesforce.</p>
+    <p class="hero-label">Adobe Marketo Engage Architect Master</p>
+    <h1>Marketing Operations<br>&amp; <em>MarTech Architect.</em></h1>
+    <p class="hero-sub">8+ years delivering enterprise campaign governance, lifecycle automation, and MarTech architecture for global B2B teams — including 5+ years hands-on with Marketo Engage, 5+ years with Oracle Eloqua, and 6 years with Salesforce&nbsp;CRM.</p>
     <div class="hero-actions">
-      <!-- Download Resume -->
       <a class="btn-primary" href="dineshkumar_resume.pdf" download>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         Download Resume
       </a>
-      <!-- LinkedIn -->
       <a class="btn-secondary" href="https://linkedin.com/in/zwodden" target="_blank" rel="noopener">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
         LinkedIn
       </a>
-      <!-- Contact -->
       <a class="btn-secondary" href="mailto:zwodden@gmail.com">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
         Contact
       </a>
     </div>
   </div>
-
 </div><!-- /hero -->
 
-<!-- CONTACT STRIP — seamless continuation of panel surface -->
+<!-- CONTACT STRIP -->
 <div class="contact-strip">
   <a href="tel:+919597009432">
     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.13 6.13l1.12-1.12a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
@@ -547,9 +612,17 @@
     <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
     linkedin.com/in/zwodden
   </a>
-  <a href="https://zwodden.github.io" target="_blank" rel="noopener">
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-    zwodden.github.io
+  <a href="https://www.upwork.com/freelancers/~01ce3bb9bc9dad6850" target="_blank" rel="noopener">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.5 7.2c-1.7 0-3 1.2-3.6 2.8-.9-1.6-1.6-3.5-2-5.3H10v6.6c0 1.5-.7 2.6-2 2.6s-2-.1-2-2.6V4.7H3.1v6.6c0 3.3 1.8 5.5 4.9 5.5 2.2 0 3.8-1.1 4.6-2.8.4.8.9 1.6 1.5 2.3l-1.3 6.1h3.1l.9-4.3c.6.2 1.2.3 1.8.3 3.1 0 5.4-2.4 5.4-5.6s-2.3-5.6-5.5-5.6zm0 8.3c-.4 0-.8-.1-1.2-.2l.9-4.3c.2-.8.7-1.4 1.5-1.4 1.1 0 1.9.9 1.9 2.2 0 2.1-1.3 3.7-3.1 3.7z"/></svg>
+    Upwork Top Rated Plus
+  </a>
+  <a href="https://github.com/zwodden" target="_blank" rel="noopener">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.52 2.87 8.35 6.84 9.71.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.9-1.32 2.74-1.05 2.74-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.04 10.04 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+    github.com/zwodden
+  </a>
+  <a href="dineshkumar_resume.pdf" download>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    Download Resume
   </a>
 </div>
 
@@ -558,7 +631,7 @@
   <div class="toptal-section" id="toptal">
     <div class="toptal-inner">
       <div class="toptal-text">
-        <p class="section-micro" style="margin-bottom:14px;">Verified Expert Network</p>
+        <p class="section-micro" style="margin-bottom:14px;">Verified Expertise</p>
         <h2 class="toptal-heading">Top 3% of global<br>marketing talent.</h2>
         <p class="toptal-desc">Independently screened and verified by Toptal — one of the world's most selective freelance networks — through a rigorous process covering technical expertise, communication, and real-world problem-solving. Available for freelance and consulting engagements.</p>
       </div>
@@ -567,13 +640,24 @@
         <div id=r><style>@import"https://use.typekit.net/kmj5qkr.css";:root{--h:polygon(50% 0,100% 24%,100% 76%,50% 100%,0 76%,0 24%)}.h{display:inline-block;background:#25a9ef;padding:6px;clip-path:var(--h)}.a{width:200px;padding:24px 0 40px;display:flex;flex-direction:column;align-items:center;gap:8px;color:#204ecf;text-align:center;background:radial-gradient(circle at 20% -10%,#00c3ff -80%,#fff 30%),radial-gradient(circle at -20% 20%,#00c3ff -80%,#fff 30%),radial-gradient(circle at 70% 100%,#00c3ff -80%,#fff 30%),radial-gradient(circle at 120% 80%,#00c3ff -80%,#fff 30%);background-blend-mode:multiply;clip-path:var(--h);box-shadow:0 28px 50px rgba(6,30,96,.35)}#r{font-family:proxima-nova,Arial,sans-serif}.b{margin:0;font-size:19px;font-weight:700;line-height:1}.c{width:120px;height:1px;background:#25a9ef}.d{font-size:16px;margin-bottom:-6px}.f{display:inline-flex;align-items:center;justify-content:center;padding:4px 20px;border-radius:6px;background:#296bff;color:#fff;font-size:16px;font-weight:500;text-decoration-thickness:.5px;text-underline-offset:2px}</style><div class=h><div class=a><svg width=64 viewBox="0 0 60 17" xmlns="http://www.w3.org/2000/svg"><path d="m20.85 6.38 6.06-.89 2.72-5.49 2.71 5.49 6.06.89-4.39 4.28 1.04 6.03-5.42-2.85-5.43 2.85 1.04-6.03zm33.06 7.17 1.85-.27.82-1.67.83 1.67 1.84.27-1.33 1.31.31 1.83-1.65-.87-1.66.87.32-1.83zm-3.38-3.01-3.61-.52-1.61-3.26-1.62 3.26-3.6.52 2.6 2.55-.61 3.59 3.23-1.69 3.21 1.69-.61-3.59zm-45.19 3.01-1.85-.27-.82-1.67-.83 1.67-1.84.27 1.33 1.31-.31 1.83 1.65-.87 1.65.87-.31-1.83zm3.38-3.01 3.61-.52 1.61-3.26 1.61 3.26 3.61.52-2.6 2.55.61 3.59-3.23-1.69-3.22 1.69.62-3.59z" fill="#00c3ff"/></svg><h3 class=b>TOP 3% TALENT</h3><div class=c></div><span class=d>Vetted by</span><svg style="width:100px;" viewBox="0 0 108 30" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M8.11 0L14.82 6.7C14.87 6.75 14.91 6.8 14.97 6.85L20.82 12.7L11.31 22.16L15.66 26.52L12.75 29.41L6.09 22.75C6.01 22.68 5.93 22.6 5.85 22.52L0 16.68L9.48 7.25L5.16 2.94L8.11 0ZM12.36 10.5C12.27 10.48 12.18 10.48 12.1 10.5C12.01 10.53 11.94 10.57 11.78 10.72L6.37 16.11C6.21 16.27 6.17 16.34 6.15 16.42C6.12 16.51 6.12 16.6 6.15 16.68C6.17 16.77 6.22 16.85 6.37 17L8.09 18.72C8.24 18.87 8.31 18.91 8.4 18.94C8.49 18.96 8.57 18.96 8.66 18.94C8.75 18.91 8.82 18.87 8.97 18.72L14.38 13.33C14.54 13.18 14.58 13.1 14.61 13.02C14.63 12.93 14.63 12.85 14.61 12.76C14.59 12.67 14.54 12.6 14.39 12.45L12.67 10.73C12.52 10.57 12.44 10.53 12.36 10.5Z" fill="#204ecf"/><path fill-rule="evenodd" clip-rule="evenodd" d="M62.65 7.76C64.76 7.76 66.56 8.58 67.99 10.16C69.45 11.69 70.18 13.8 70.17 16.42C70.17 18.98 69.42 21.22 67.93 22.8C66.46 24.37 64.59 25.17 62.35 25.17C60.42 25.16 58.67 24.47 57.51 23.28L57.35 23.11L57.34 29.86L53.52 29.85V29.57L53.56 7.96L57.36 7.96L57.35 10.6C58.6 9.19 60.61 7.76 62.65 7.76ZM87.1 7.82C89.28 7.82 90.78 8.31 91.94 9.26C93.05 10.18 93.64 11.82 93.69 13.55L93.69 13.81L93.67 24.95H89.8L89.8 24.49C89.8 24.01 89.8 23.52 89.8 23.02C88.68 24.57 87.12 25.32 85.04 25.32C83.39 25.32 81.99 24.82 80.97 23.9C79.94 22.95 79.39 21.66 79.39 20.16C79.41 17.33 81.41 15.37 84.91 14.76L85.18 14.71L89.82 13.98V13.61C89.82 12.83 89.59 11.89 89.13 11.5C88.66 11.1 88.09 10.77 87.1 10.77C84.37 10.77 83.81 12.78 83.78 13.79L83.78 13.88L80.36 13.92C80.36 12.43 81.05 10.5 82.44 9.29C83.56 8.32 85.19 7.87 86.77 7.82L87.07 7.82H87.1ZM72.12 3.46L75.93 3.46L75.92 8.02L79.45 8.02L79.45 11.2L75.91 11.19L75.9 19.73C75.9 20.67 76.09 21.29 76.5 21.58C76.93 21.88 77.8 21.6 77.8 21.6L78.14 24.92C78.14 24.92 76.94 25.23 76.18 25.23C75.19 25.23 74.34 24.98 73.69 24.48C72.63 23.68 72.09 22.28 72.09 20.31L72.11 11.19L68.92 8L72.12 8.01L72.12 3.46ZM49.66 10.26C50.76 11.39 52.07 13.4 52.06 16.52C52.05 19.63 50.74 21.63 49.65 22.76C48.15 24.3 46.11 25.18 44.06 25.18C43.98 25.18 43.9 25.18 43.81 25.17C41.62 25.16 39.68 24.38 38.06 22.84C36.43 21.29 35.6 19.16 35.6 16.48C35.6 13.8 36.44 11.66 38.07 10.12C39.69 8.59 41.62 7.82 43.82 7.82C45.99 7.75 48.11 8.65 49.66 10.26ZM40.85 3.22V6.99L33.49 7L33.51 24.97L29.54 24.96V24.62L29.57 6.99H22.06L22.07 3.22H40.85ZM95.53 3.47L98.95 3.48V3.57L98.92 24.95L95.5 24.94V24.84L95.53 3.47ZM89.82 17.05L86.01 17.69C84.15 18.01 83.29 18.73 83.28 19.99C83.27 21.14 84.09 21.91 85.37 21.98L85.53 21.98H85.55C87.99 21.98 89.72 20.08 89.81 17.31L89.82 17.09V17.05ZM43.8 11.21C42.52 11.21 41.41 11.7 40.51 12.68C39.63 13.64 39.18 14.92 39.18 16.49C39.18 18.07 39.63 19.35 40.51 20.31C41.4 21.29 42.51 21.78 43.79 21.79C45.09 21.79 46.21 21.3 47.1 20.32C48 19.34 48.45 18.06 48.46 16.51C48.47 14.95 48.01 13.67 47.11 12.69C46.21 11.71 45.1 11.21 43.8 11.21ZM61.74 11.33H61.72C60.44 11.33 59.38 11.79 58.48 12.76C57.58 13.7 57.13 14.92 57.12 16.39C57.12 17.88 57.57 19.22 58.47 20.2C59.39 21.14 60.45 21.61 61.72 21.61C63.01 21.61 64.1 21.13 64.97 20.2C65.88 19.23 66.32 17.9 66.33 16.41C66.33 14.93 65.87 13.71 64.99 12.78C64.12 11.82 63.03 11.33 61.74 11.33Z" fill="#262d3d"/></svg><a target="_blank" class=f href=https://www.toptal.com/marketing/resume/dineshkumar-manoharan#bG129e>Hire me</a></div></div></div>
       </div><!-- /badge-pair -->
     </div>
+    <div class="proof-grid">
+      <article class="proof-card">
+        <p class="proof-kicker">Upwork</p>
+        <h3 class="proof-title">Top Rated Plus</h3>
+        <p class="proof-copy">$30K+ earned with 100% Job Success on enterprise Marketo, Eloqua, and Salesforce marketing operations engagements.</p>
+        <a class="proof-link" href="https://www.upwork.com/freelancers/~01ce3bb9bc9dad6850" target="_blank" rel="noopener">View Upwork profile →</a>
+      </article>
+      <article class="proof-card">
+        <p class="proof-kicker">Template library</p>
+        <h3 class="proof-title">40+ Marketo email modules</h3>
+        <p class="proof-copy">ESP-tested Marketo email template library built for reusable, on-brand campaign production across global B2B programmes.</p>
+      </article>
+    </div>
   </div>
-
 </div><!-- /verified expertise wrapper -->
 
 <!-- MAIN -->
 <div class="main">
-
 
   <!-- COMPETENCIES -->
   <div class="section" id="competencies">
@@ -582,18 +666,21 @@
       <h2 class="section-title">Competencies</h2>
     </div>
     <div class="tags">
-      <span class="tag">Marketing Automation (Marketo, Eloqua)</span>
-      <span class="tag">Salesforce CRM &amp; Lead Management</span>
-      <span class="tag">Lifecycle Marketing &amp; Lead Nurturing</span>
-      <span class="tag">Lead Scoring &amp; Lead Routing</span>
-      <span class="tag">Campaign Operations &amp; Governance</span>
-      <span class="tag">Email Template Dev (HTML / MJML)</span>
-      <span class="tag">Landing Page Development &amp; CRO</span>
-      <span class="tag">Segmentation &amp; Audience Management</span>
-      <span class="tag">MarTech Stack Integration</span>
-      <span class="tag">CAN-SPAM / GDPR / CASL Compliance</span>
-      <span class="tag">Agile Marketing &amp; Sprint Delivery</span>
-      <span class="tag">Campaign Reporting &amp; Optimisation</span>
+      <span class="tag">Adobe Marketo Engage &amp; Oracle Eloqua</span>
+      <span class="tag">Smart Lists, Smart Campaigns &amp; Programs</span>
+      <span class="tag">Engagement &amp; Nurture Programs</span>
+      <span class="tag">End-to-End Email Build &amp; Deployment</span>
+      <span class="tag">Campaign QA, Testing &amp; Troubleshooting</span>
+      <span class="tag">A/B Testing &amp; Optimization</span>
+      <span class="tag">Dynamic Content &amp; Tokens</span>
+      <span class="tag">Audience Segmentation &amp; Smart Lists</span>
+      <span class="tag">HTML/CSS Email &amp; Templates</span>
+      <span class="tag">Triggered Sends &amp; Email Automation</span>
+      <span class="tag">Marketo–Salesforce CRM Sync</span>
+      <span class="tag">Data Hygiene &amp; List Management</span>
+      <span class="tag">High-Volume Global B2B Campaigns</span>
+      <span class="tag">Campaign Governance &amp; SOPs</span>
+      <span class="tag">GDPR, CAN-SPAM &amp; CASL Compliance</span>
     </div>
   </div>
 
@@ -610,28 +697,24 @@
         <span class="exp-company">Genpact India Private Limited</span>
         <span class="exp-dates">Feb 2025 — Present</span>
       </div>
-      <div class="exp-role">Assistant Manager — Marketing Operations · Bengaluru, KA</div>
-      <div class="client-label">GE Vernova</div>
-      <ul class="exp-bullets">
-        <li>Served as <strong>campaign governance lead</strong> across Marketo email programmes, owning QA frameworks, deployment scheduling, and pre-send audit checklists to ensure zero-defect execution.</li>
-        <li>Advised on <strong>Marketo programme architecture</strong> for webinar campaigns, establishing a standardised template and workflow that reduced setup time for recurring event series.</li>
-        <li>Managed end-to-end <strong>paid webinar operations via Cvent</strong> — registration configuration, Marketo programme integration, attendee communications, and post-event follow-up automation.</li>
-      </ul>
+      <div class="exp-role">Assistant Manager — Marketing Operations · Bengaluru</div>
       <div class="client-label">GE HealthCare</div>
       <ul class="exp-bullets">
-        <li>Owned full-cycle <strong>Marketo campaign operations</strong> — email programme creation, list development, audience segmentation, campaign setup, scheduling, and deployment for multi-region B2B programmes.</li>
-        <li>Developed and maintained <strong>Marketo landing pages and forms</strong>, including trigger-based smart campaigns and progressive profiling flows to improve lead capture quality.</li>
-        <li>Architected and managed <strong>nurture programme workflows</strong> in Marketo, mapping content tracks to lifecycle stages and accelerating lead progression through the funnel.</li>
-        <li>Built responsive <strong>email templates and landing pages using Knak</strong>, enforcing brand standards and reducing asset production time through modular component design.</li>
-        <li>Supported <strong>lead routing for paid social campaigns</strong> (LinkedIn, Facebook) by configuring Marketo–Salesforce flow steps and field mapping for accurate MQL assignment.</li>
-        <li>Coordinated campaign delivery and stakeholder approvals through <strong>Adobe Workfront</strong>; leveraged <strong>Optimizely (Welcome)</strong> for content operations and <strong>Alchemer</strong> for survey-driven audience segmentation.</li>
-        <li>Managed <strong>event lead capture</strong> at field marketing events using <strong>Captello</strong>, integrating collected data into Marketo for immediate nurture enrolment.</li>
+        <li>Build, QA, and deploy end-to-end <strong>multi-channel Marketo programs</strong> for a global B2B environment: email campaigns, landing pages, progressive-profiling forms, trigger workflows, audience segmentation, and send-ready program setup.</li>
+        <li>Design and manage <strong>multi-stage nurture and Engagement Programs</strong> mapped to buyer stages, using tokens and progressive profiling to personalize follow-up and move leads toward MQL.</li>
+        <li>Execute end-to-end email builds — layout, tokens, dynamic content, and <strong>modular responsive templates in Knak and HTML/CSS</strong> — for consistent personalization.</li>
+        <li>Configure <strong>LinkedIn and Facebook Lead Gen routing and MQL assignment</strong> through Marketo–Salesforce sync and field mapping, and produce campaign performance reporting from Marketo and Salesforce data.</li>
+        <li>Coordinate campaign delivery in <strong>Adobe Workfront</strong> and enroll event leads captured with <strong>Captello</strong> into Marketo for immediate follow-up.</li>
+      </ul>
+      <div class="client-label">GE Vernova</div>
+      <ul class="exp-bullets">
+        <li>Act as <strong>campaign governance lead</strong> for global Marketo email programs, owning QA frameworks, naming and operational standards, and pre-send audit checklists covering rendering, links, tracking, suppression, and deliverability.</li>
+        <li>Integrate <strong>Cvent with Marketo Engage</strong> to automate webinar registration, attendance tracking, and post-event nurture workflows.</li>
       </ul>
       <div class="client-label">3M</div>
       <ul class="exp-bullets">
-        <li>Led <strong>MarTech transformation discovery</strong> engagements — facilitating Blueprinting calls, COPIS sessions, and AS-IS/TO-BE state mapping to identify process gaps and automation opportunities across the <strong>Oracle Eloqua</strong> ecosystem.</li>
-        <li>Authored <strong>standard operating procedures (SOPs)</strong> and governance documentation, enabling consistent campaign execution standards across multi-regional marketing teams.</li>
-        <li>Designed and delivered <strong>cross-regional onboarding and training programmes</strong> for new team members, accelerating platform proficiency and reducing ramp time.</li>
+        <li>Serve as <strong>MarTech SME</strong> on a global Oracle Eloqua transformation, facilitating Blueprinting, COPIS, and AS-IS/TO-BE sessions to surface process gaps, integration dependencies, and automation opportunities.</li>
+        <li>Author a <strong>49-point campaign and CRM transition checklist</strong> and governance SOPs using SIPOC, RACI, and DMAIC, and build onboarding and training programs for consistent regional execution.</li>
       </ul>
     </div>
 
@@ -641,30 +724,25 @@
         <span class="exp-company">Stripe India Private Limited</span>
         <span class="exp-dates">Nov 2023 — Feb 2025</span>
       </div>
-      <div class="exp-role">Marketing Operations · Bengaluru, KA</div>
+      <div class="exp-role">Marketing Operations Specialist · Bengaluru</div>
       <ul class="exp-bullets">
-        <li>Owned <strong>Marketo Engage</strong> instance operations: smart campaign architecture, programme governance, database segmentation, and <strong>Salesforce CRM</strong> sync management.</li>
-        <li>Designed and launched multi-touch <strong>nurture programmes</strong> supporting global demand generation, mapping content to buyer-stage lifecycle milestones to improve MQL conversion.</li>
-        <li>Built responsive <strong>Marketo landing pages</strong> and email templates via <strong>Knak</strong> and <strong>Contentful</strong>, shortening design-to-deployment turnaround across campaign asset production.</li>
-        <li>Integrated <strong>LinkedIn and Facebook lead-gen forms</strong> with Marketo and Salesforce for accurate lead capture, routing, and attribution tracking.</li>
-        <li>Managed <strong>event and field marketing automation</strong> — invitation, registration, reminder, and post-event follow-up sequences for virtual and in-person programmes.</li>
-        <li>Partnered with <strong>Revenue Operations and GTM teams</strong> to refine lead lifecycle stages, lead scoring models, and data hygiene standards across the Marketo–Salesforce stack.</li>
+        <li>Owned global <strong>Marketo Engage</strong> operations across AMER, EMEA, and APAC: Smart Campaign architecture, program templates, governance, segmentation, database hygiene, privacy compliance, and bidirectional <strong>Salesforce</strong> sync.</li>
+        <li>Built lifecycle, onboarding, and multi-touch nurture programs using tokens and dynamic content; partnered with RevOps and GTM on lifecycle stages, scoring models, lead management rules, and deduplication.</li>
+        <li>Served as escalation point for CRM sync errors, field mapping, routing, and deliverability; built <strong>Knak and Contentful</strong> templates and integrated LinkedIn/Facebook lead-gen forms and field-marketing event flows.</li>
       </ul>
     </div>
 
     <!-- Verticurl -->
     <div class="exp-block">
       <div class="exp-header">
-        <span class="exp-company">Verticurl Marketing Private Limited</span>
+        <span class="exp-company">Verticurl Marketing Private Limited (a WPP Company)</span>
         <span class="exp-dates">Jan 2021 — Nov 2023</span>
       </div>
-      <div class="exp-role">Marketing Automation Specialist · Coimbatore, TN</div>
+      <div class="exp-role">Marketing Automation Specialist · India</div>
       <ul class="exp-bullets">
-        <li>Delivered <strong>marketing automation consulting</strong> for Fortune 500 enterprise clients across <strong>Marketo and Eloqua</strong>: campaign architecture, audience segmentation, QA governance, and deployment.</li>
-        <li>Executed high-volume <strong>multi-channel campaign programmes</strong> — email, event, webinar, and integrated digital — against strict governance standards and deployment readiness checklists.</li>
-        <li>Built reusable <strong>modular email template</strong> and landing page component libraries, improving cross-client consistency and reducing per-campaign build time.</li>
-        <li>Led <strong>campaign QA processes</strong> — pre-send audits, link validation, rendering tests, and suppression list management — maintaining near-zero error rates at deployment.</li>
-        <li>Implemented <strong>segmentation and targeting strategies</strong> using CRM data integrations, improving list quality and engagement rates across enterprise nurture programmes.</li>
+        <li>Delivered full-cycle B2B marketing automation and email campaigns for Fortune 500 clients on <strong>Marketo Engage and Oracle Eloqua</strong>: Program Canvas, Campaign Canvas, segmentation, trigger workflows, CRM integrations, QA governance, and deployment.</li>
+        <li>Owned pre-send QA audits, link validation, rendering tests, and suppression/unsubscribe governance to protect list quality and deliverability.</li>
+        <li>Built reusable modular <strong>HTML/CSS email template libraries</strong> and landing page components that reduced per-campaign build time and enforced brand standards.</li>
       </ul>
     </div>
 
@@ -674,11 +752,9 @@
         <span class="exp-company">Amazon</span>
         <span class="exp-dates">May 2020 — Jan 2021</span>
       </div>
-      <div class="exp-role">Customer Service Associate · Coimbatore, TN</div>
+      <div class="exp-role">Customer Service Associate · India</div>
       <ul class="exp-bullets">
-        <li>Managed high-volume customer interactions across voice and written channels, resolving complex queries with a structured problem-solving approach.</li>
-        <li>Tracked <strong>performance metrics</strong> (CSAT, handle time, resolution rate) to identify patterns and drive continuous improvement in service quality.</li>
-        <li>Collaborated cross-functionally with operations and fulfilment teams to deliver seamless end-to-end customer experiences.</li>
+        <li>Resolved high-volume customer inquiries while consistently meeting CSAT, handle-time, and resolution benchmarks.</li>
       </ul>
     </div>
 
@@ -688,9 +764,9 @@
         <span class="exp-company">Orion Innovation</span>
         <span class="exp-dates">Sep 2018 — May 2020</span>
       </div>
-      <div class="exp-role">Junior Associate — Technology · Coimbatore, TN</div>
+      <div class="exp-role">Junior Associate — Software Engineering · India</div>
       <ul class="exp-bullets">
-        <li>Developed web and Android applications using Java, J2EE, Spring, and REST/SOAP; authored front-end components in <strong>HTML/CSS</strong> — technical foundation directly applied to email template and landing page development in subsequent MarTech roles.</li>
+        <li>Backend developer on an NBA ticketing platform using <strong>Java, J2EE, Spring, Hibernate, REST/SOAP APIs, PostgreSQL, and MS-SQL</strong>, building the technical foundation later applied to CRM integrations and marketing-system data flows.</li>
       </ul>
     </div>
   </div>
@@ -704,8 +780,8 @@
     <div class="edu-grid">
       <div class="edu-card">
         <div class="edu-school">SVKM's NMIMS</div>
-        <div class="edu-degree">MBA — Marketing</div>
-        <div class="edu-dates">July 2024 — May 2026 · Bengaluru, KA</div>
+        <div class="edu-degree">MBA in Marketing</div>
+        <div class="edu-dates">July 2024 — October 2026 · Bengaluru</div>
       </div>
       <div class="edu-card">
         <div class="edu-school">Dr. N.G.P. Institute of Technology</div>
@@ -721,18 +797,34 @@
       <span class="section-micro">Credentials</span>
       <h2 class="section-title">Certifications</h2>
     </div>
-    <div class="adobe-cert-card">
-      <a class="adobe-badge-link" href="https://certification.adobe.com/credential/verify/9122049a-5e5b-11f0-9b2a-42010a400fc3" target="_blank" rel="noopener" title="Verify Adobe Certification">
-        <img src="badge.png" alt="Adobe Certified Expert — Marketo Engage" class="adobe-badge-img" />
-      </a>
-      <div class="adobe-cert-info">
-        <div class="adobe-cert-name">Adobe Certified Expert</div>
-        <div class="adobe-cert-sub">Marketo Engage Business Practitioner</div>
-        <div class="adobe-cert-issuer">Adobe · Active</div>
-        <a class="adobe-verify-btn" href="https://certification.adobe.com/credential/verify/9122049a-5e5b-11f0-9b2a-42010a400fc3" target="_blank" rel="noopener">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 4.97-4.03 9-9 9S3 16.97 3 12 7.03 3 12 3s9 4.03 9 9z"/></svg>
-          Verify Certificate
+    <div class="adobe-cert-list">
+      <div class="adobe-cert-card">
+        <a class="adobe-badge-link" href="https://certification.adobe.com/credential/verify/dd54a464-c91e-11f1-bdd6-42010a400002" target="_blank" rel="noopener" title="Verify Adobe Certified Master — Marketo Engage Architect">
+          <img src="badge-architect.png" alt="Adobe Certified Master — Adobe Marketo Engage Architect" class="adobe-badge-img" width="110" height="110" />
         </a>
+        <div class="adobe-cert-info">
+          <div class="adobe-cert-name">Adobe Certified Master</div>
+          <div class="adobe-cert-sub">Adobe Marketo Engage Architect</div>
+          <div class="adobe-cert-issuer">Adobe · Active · Issued Oct 13, 2026 · Valid through Oct 2028</div>
+          <a class="adobe-verify-btn" href="https://certification.adobe.com/credential/verify/dd54a464-c91e-11f1-bdd6-42010a400002" target="_blank" rel="noopener">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 4.97-4.03 9-9 9S3 16.97 3 12 7.03 3 12 3s9 4.03 9 9z"/></svg>
+            Verify Certificate
+          </a>
+        </div>
+      </div>
+      <div class="adobe-cert-card">
+        <a class="adobe-badge-link" href="https://certification.adobe.com/credential/verify/9122049a-5e5b-11f0-9b2a-42010a400fc3" target="_blank" rel="noopener" title="Verify Adobe Certified Expert — Marketo Engage Business Practitioner">
+          <img src="badge.png" alt="Adobe Certified Expert — Marketo Engage Business Practitioner" class="adobe-badge-img" width="110" height="110" />
+        </a>
+        <div class="adobe-cert-info">
+          <div class="adobe-cert-name">Adobe Certified Expert</div>
+          <div class="adobe-cert-sub">Marketo Engage Business Practitioner</div>
+          <div class="adobe-cert-issuer">Adobe · Active · Issued Dec 14, 2023 · Valid through Oct 2028</div>
+          <a class="adobe-verify-btn" href="https://certification.adobe.com/credential/verify/9122049a-5e5b-11f0-9b2a-42010a400fc3" target="_blank" rel="noopener">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 4.97-4.03 9-9 9S3 16.97 3 12 7.03 3 12 3s9 4.03 9 9z"/></svg>
+            Verify Certificate
+          </a>
+        </div>
       </div>
     </div>
   </div>
@@ -745,34 +837,31 @@
     </div>
     <div class="skills-grid">
       <div class="skill-row">
-        <span class="skill-category">Marketing Automation</span>
-        <span class="skill-values">Marketo Engage, Oracle Eloqua, HubSpot</span>
-      </div>
-      <div class="skill-row">
-        <span class="skill-category">CRM</span>
-        <span class="skill-values">Salesforce</span>
+        <span class="skill-category">Marketing Automation &amp; CRM</span>
+        <span class="skill-values">Adobe Marketo Engage (Smart Campaigns, Engagement Programs, Smart Lists, Tokens, Dynamic Content, Lead Scoring, Progressive Profiling), Oracle Eloqua (Program &amp; Campaign Canvas), Salesforce CRM, Salesforce Marketing Cloud (working knowledge)</span>
       </div>
       <div class="skill-row">
         <span class="skill-category">Email &amp; Landing Pages</span>
-        <span class="skill-values">Knak, MJML, HTML/CSS, Contentful, Converter</span>
+        <span class="skill-values">Knak, MJML, HTML/CSS, Contentful, Modular Email Templates</span>
       </div>
       <div class="skill-row">
-        <span class="skill-category">Events &amp; Lead Capture</span>
-        <span class="skill-values">Cvent, On24, Zoom Events, Splash, Captello, iCapture</span>
+        <span class="skill-category">QA, Analytics &amp; Data Hygiene</span>
+        <span class="skill-values">Pre-send QA Audits, Deliverability &amp; Rendering Testing, A/B Testing, List Management, Deduplication, Marketo &amp; Salesforce Funnel Reporting</span>
       </div>
       <div class="skill-row">
-        <span class="skill-category">Testing, CRO &amp; Surveys</span>
-        <span class="skill-values">Optimizely (Welcome), Alchemer</span>
+        <span class="skill-category">Integrations, Enrichment &amp; Events</span>
+        <span class="skill-values">Marketo/Eloqua–Salesforce Sync, Field Mapping &amp; Lead Routing, Cvent, Captello, LinkedIn &amp; Facebook Lead Gen, Clay, Apollo, Clearbit, 6sense</span>
       </div>
       <div class="skill-row">
-        <span class="skill-category">Project Management</span>
-        <span class="skill-values">Adobe Workfront, Optimizely, JIRA, Asana, Wrike, Zoho Tasks</span>
+        <span class="skill-category">Engineering &amp; APIs</span>
+        <span class="skill-values">JavaScript, SQL (PostgreSQL, MS-SQL), REST/SOAP APIs, Java, J2EE, Spring, Hibernate</span>
       </div>
       <div class="skill-row">
-        <span class="skill-category">Compliance</span>
-        <span class="skill-values">CAN-SPAM, GDPR, CASL</span>
+        <span class="skill-category">Governance, Compliance &amp; Delivery</span>
+        <span class="skill-values">GDPR, CAN-SPAM, CASL, SIPOC / RACI / DMAIC, Adobe Workfront, Jira, Asana, Agile/Scrum, SOPs &amp; Enablement</span>
       </div>
     </div>
+    <p class="skills-note">Exploring: Zapier, Make, n8n.</p>
   </div>
 
 </div><!-- /main -->
@@ -787,6 +876,12 @@
       </a>
       <a href="https://linkedin.com/in/zwodden" target="_blank" rel="noopener" title="LinkedIn">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      </a>
+      <a href="https://www.upwork.com/freelancers/~01ce3bb9bc9dad6850" target="_blank" rel="noopener" title="Upwork">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.5 7.2c-1.7 0-3 1.2-3.6 2.8-.9-1.6-1.6-3.5-2-5.3H10v6.6c0 1.5-.7 2.6-2 2.6s-2-.1-2-2.6V4.7H3.1v6.6c0 3.3 1.8 5.5 4.9 5.5 2.2 0 3.8-1.1 4.6-2.8.4.8.9 1.6 1.5 2.3l-1.3 6.1h3.1l.9-4.3c.6.2 1.2.3 1.8.3 3.1 0 5.4-2.4 5.4-5.6s-2.3-5.6-5.5-5.6zm0 8.3c-.4 0-.8-.1-1.2-.2l.9-4.3c.2-.8.7-1.4 1.5-1.4 1.1 0 1.9.9 1.9 2.2 0 2.1-1.3 3.7-3.1 3.7z"/></svg>
+      </a>
+      <a href="https://github.com/zwodden" target="_blank" rel="noopener" title="GitHub">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.52 2.87 8.35 6.84 9.71.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.9-1.32 2.74-1.05 2.74-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.04 10.04 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
       </a>
       <a href="dineshkumar_resume.pdf" download title="Download Resume">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
